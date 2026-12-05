@@ -35,11 +35,19 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1. It is a Finance help desk employees ask questions through the chat and the backend handles them using handle function each part has its own responsibility which keeps the system simple and organised chat page, server, handle, Agent, Tools
+
 2.
+
+
 3.
-4.
+
+4. If Gemini fails the system retries up to 3 times if it still does not work it shows a friendly  error message instead of crashing
+
 5.
-6.
-7.
+
+6.we use embeddings cosine similarly and chromaDB they help us find the most relevant handbook rules for users question instead  of searching only for exact word
+
+7.we track token usage response time and API cost gemini provides token counts and LangSmith helps us moniter usage and cost
+
 8.

@@ -51,11 +51,14 @@ For each question, write two or three sentences in your own words, with one real
  
    We use LangGraphs StateGraph to manage the agents workflow it connects the model step and tool step and uses conditions to decide whether to call a tool again or finish the response [3b]
 
+   The ai is only allowed to read the receipt not decide whether a claim should be approved we use python code to check the rules so even if a receipt says it is pre approved the system will not blindly trust it anything unclear is sent for manager review. [4]
 
 
 4. If a Gemini request fails, we try it again up to 3 times if it still doesnt work we show a friendly error message instead of letting the application crash. [1]
 
    we limit the agent to a maximum of 4 AI calls for each message this prevents the agent from getting stuck in a loop and making unnecessary API calls which could increase the cost [3b]
+
+   We use a set of (vendor, date) pairs to check for duplicate claims We build the set once from earlier claims so checking a new claim is quick we also compare dates properly to check the 30 day submission limit. [4]
 
 
 5. We send the users question along with system instructions to gemini so it can generate a response We keep the API key safely in the .env file. [1]
@@ -63,6 +66,8 @@ For each question, write two or three sentences in your own words, with one real
    The claims tool gets the employee ID from the system, not from the users message this makes sure the AI cannot change the employee ID and access someone elses claims. [3a]
 
    We implemented the guard in guard.py and the agent in agent.py. We used LangGraph to manage the AI and tool calls added restrictions for accessing other employees claims and tested the implementation using pytest [3b]
+
+   We implemented the decide_claim() function in claim_rules.py. it checks the meal limit the 30-day deadline and duplicate claims using FIN-001 FIN-003 and FIN-008 based on these checks it approves refuses or sends the claim for manager review. [4]
 
 
 6. We use embeddings cosine similarity and ChromaDB to find handbook rules that match the meaning of the users question even if the exact words are different. [2]

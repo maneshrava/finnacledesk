@@ -35,19 +35,27 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. It is a Finance help desk employees ask questions through the chat and the backend handles them using handle function each part has its own responsibility which keeps the system simple and organised chat page, server, handle, Agent, Tools
+1. our application allows employees to ask questions through chat and Gemini helps generate the answers we have kept different tasks separate so the system is easier to manage and understand. [1] 
 
-2.
+   We added an MCP server to connect our application with expense claim data the tool allows employees to check their own expense claims. [3a]
 
+2. We use RAG to search the finance handbook and find rules related to the users question we also check the rule ids to make sure we show only valid sources. [2]
 
-3.
+3. The AI cannot decide whose expense claims it can access we get the employee id directly from the system so employees can see only their own claims. [3a]
 
-4. If Gemini fails the system retries up to 3 times if it still does not work it shows a friendly  error message instead of crashing
+4. If a Gemini request fails, we try it again up to 3 times if it still doesnt work we show a friendly error message instead of letting the application crash. [1]
 
-5.
+5. We send the users question along with system instructions to gemini so it can generate a response We keep the API key safely in the .env file. [1]
 
-6.we use embeddings cosine similarly and chromaDB they help us find the most relevant handbook rules for users question instead  of searching only for exact word
+   The claims tool gets the employee ID from the system, not from the users message this makes sure the AI cannot change the employee ID and access someone elses claims. [3a]
 
-7.we track token usage response time and API cost gemini provides token counts and LangSmith helps us moniter usage and cost
+6. We use embeddings cosine similarity and ChromaDB to find handbook rules that match the meaning of the users question even if the exact words are different. [2]
 
-8.
+7. We track token usage and how long Gemini takes to respond. LangSmith helps us monitor API usage and cost. [1]
+
+8. We added token tracking retry handling and error handling and tested everything using pytest. [1]
+
+   We built the handbook search feature by splitting the handbook into individual rules and storing them in ChromaDB. We also added rule ID checking to make sure the sources are correct. [2]
+
+   We created the `get_my_expense_claims` tool it uses the employee ID provided by the system and returns that employees claims with the newest ones first. [3a]
+

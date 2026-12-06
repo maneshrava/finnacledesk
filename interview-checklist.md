@@ -41,18 +41,22 @@ For each question, write two or three sentences in your own words, with one real
 
    We added an AI agent that can decide which tool to use based on the employees question we used LangGraph to connect the AI and tool steps so the system can perform tasks and then generate an answer. [3b]
 
+
 2. We use RAG to search the finance handbook and find rules related to the users question we also check the rule ids to make sure we show only valid sources. [2]
 
    We added a guard that checks whether an employee is asking for someone elses claims if another employees ID is found, the request is refused before it reaches Gemini we also limit the agent to 4 AI calls to prevent unnecessary loops. [3b]
+
 
 3. The AI cannot decide whose expense claims it can access we get the employee id directly from the system so employees can see only their own claims. [3a]
  
    We use LangGraphs StateGraph to manage the agents workflow it connects the model step and tool step and uses conditions to decide whether to call a tool again or finish the response [3b]
 
 
+
 4. If a Gemini request fails, we try it again up to 3 times if it still doesnt work we show a friendly error message instead of letting the application crash. [1]
 
    we limit the agent to a maximum of 4 AI calls for each message this prevents the agent from getting stuck in a loop and making unnecessary API calls which could increase the cost [3b]
+
 
 5. We send the users question along with system instructions to gemini so it can generate a response We keep the API key safely in the .env file. [1]
 
@@ -60,9 +64,12 @@ For each question, write two or three sentences in your own words, with one real
 
    We implemented the guard in guard.py and the agent in agent.py. We used LangGraph to manage the AI and tool calls added restrictions for accessing other employees claims and tested the implementation using pytest [3b]
 
+
 6. We use embeddings cosine similarity and ChromaDB to find handbook rules that match the meaning of the users question even if the exact words are different. [2]
 
+
 7. We track token usage and how long Gemini takes to respond. LangSmith helps us monitor API usage and cost. [1]
+
 
 8. We added token tracking retry handling and error handling and tested everything using pytest. [1]
 

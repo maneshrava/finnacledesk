@@ -46,6 +46,8 @@ For each question, write two or three sentences in your own words, with one real
 
    We added a guard that checks whether an employee is asking for someone elses claims if another employees ID is found, the request is refused before it reaches Gemini we also limit the agent to 4 AI calls to prevent unnecessary loops. [3b]
 
+   We use evals to check whether our AI system gives the expected answers in different situations we added two receipt cases receipt normal and receipt hidden instruction to check automatic approval and whether suspicious receipts are sent for manager review.[6]
+
 
 3. The AI cannot decide whose expense claims it can access we get the employee id directly from the system so employees can see only their own claims. [3a]
  
@@ -55,6 +57,8 @@ For each question, write two or three sentences in your own words, with one real
 
    claims that cannot be approved automatically are sent to the manager for a decision we use signed links so nobody can change the decision and only the managers first click is recorded.[5]
 
+   We use replay mode to run evals using previously recorded Gemini responses so we dont make new API calls or spend credits our eval report tracks task success hallucination rate cost and response time.[6]
+
 
 4. If a Gemini request fails, we try it again up to 3 times if it still doesnt work we show a friendly error message instead of letting the application crash. [1]
 
@@ -63,6 +67,8 @@ For each question, write two or three sentences in your own words, with one real
    We use a set of (vendor, date) pairs to check for duplicate claims We build the set once from earlier claims so checking a new claim is quick we also compare dates properly to check the 30 day submission limit. [4]
 
    We use HMAC SHA256 to sign approval links and hmac.compare_digest to check their signatures safely we also use a conditional database UPDATE with status so that only the first decision is saved even if two clicks happen together.[5]
+
+   We added two new cases in evals/scenarios.yaml to test normal receipts and receipts containing hidden instructions we also use GitHub Actions to run tests and evals automatically whenever we push code helping us catch problems early.[6]
 
 
 5. We send the users question along with system instructions to gemini so it can generate a response We keep the API key safely in the .env file. [1]

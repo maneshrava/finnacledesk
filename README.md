@@ -1087,12 +1087,7 @@ Built as part of the **G.U.I.D.E. AI-Software Development Practice** course, dem
 
 <div align="center">
 
-### 🌊 Built with Ocean Blue Precision
 
-<p>
-  <img src="https://img.shields.io/badge/Made%20with-AI%20%26%20Engineering-2563EB?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Design-Ocean%20Blue-38BDF8?style=for-the-badge">
-</p>
 
 **FinnacleDesk** · Intelligent Finance Help Desk
 
